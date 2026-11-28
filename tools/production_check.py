@@ -1,6 +1,8 @@
-"""Production check for Foreman's contract. foreman-smoke has no deployment, so production is the default branch: the check
-exits 0 when the given commit is on main, 3 when it is not, and 2 when GitHub gives no answer in three tries. It reads
-GitHub's public API with no credentials."""
+"""Check whether the commit is on main using GitHub's public API.
+
+Exit 0 when GitHub confirms the commit is on main, or 3 when the commit
+is absent or GitHub cannot confirm it after retries.
+"""
 
 import json
 import sys
@@ -30,7 +32,7 @@ def main(commit: str) -> int:
             print(f"no answer from GitHub: {error}")
         time.sleep(2 * (attempt + 1))
     else:
-        return 2
+        return 3
     print(f"{commit} is {found} relative to main")
     return 0 if found in ("identical", "ahead") else 3
 
