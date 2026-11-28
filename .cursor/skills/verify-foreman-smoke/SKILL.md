@@ -19,7 +19,7 @@ It passes when the exit code is 0 and the summary line reports no failures or er
 
 ## Drive a criterion
 
-- A criterion about a file's content: read the file at the tested head with `git show HEAD:<path>` and compare its exact bytes, trailing newline included.
+- For a file-content criterion, run `python -c 'from pathlib import Path; import sys; print(repr(Path(sys.argv[1]).read_bytes()))' '<path>'` from the checkout. Compare the bytes, including the trailing newline.
 - A criterion about `greet` or another function in a module: call it with `python -c 'from greet import greet; print(repr(greet(...)))'` and compare the printed value.
 
 ## Drive an HTTP criterion
@@ -41,8 +41,8 @@ It passes when the exit code is 0 and the summary line reports no failures or er
 
 ## Evidence
 
-For each criterion, record the command, its exit code and its output, and the head commit it ran at (`git rev-parse HEAD`). A criterion passes only when that output shows the expected result. A check that was not run, or output that doesn't show the criterion, leaves it unverified.
+For each criterion, record the command, its exit code and its output. Use the published head and changed paths supplied by Foreman. A criterion passes only when that output shows the expected result. A check that was not run, or output that doesn't show the criterion, leaves it unverified.
 
 ## Cleanup
 
-Stop any app you started (step 4 above). `__pycache__/` is ignored. `git status --short` must be empty afterward.
+Stop any app you started (step 4 above). Foreman checks checkout cleanliness afterward.
