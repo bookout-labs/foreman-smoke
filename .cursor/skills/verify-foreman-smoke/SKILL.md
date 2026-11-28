@@ -41,7 +41,7 @@ It passes when the exit code is 0 and the summary line reports no failures or er
 
 ## Evidence
 
-For each criterion, record the command, its exit code and its output. Use the published head and changed paths supplied by Foreman. A criterion passes only when that output shows the expected result. A check that was not run, or output that doesn't show the criterion, leaves it unverified.
+Use Foreman's published head and changed paths as evidence for head and change-scope checks. Record each command, its exit code, and its output. Mark a criterion unverified when the evidence needed to judge it is missing.
 
 ## Cleanup
 
