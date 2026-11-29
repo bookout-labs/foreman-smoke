@@ -1,2 +1,2 @@
 Temporary Foreman publication replay
-update-18
+update-19
